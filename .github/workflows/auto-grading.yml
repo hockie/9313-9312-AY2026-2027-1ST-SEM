@@ -1,0 +1,23 @@
+name: Auto Grading
+
+on:
+  push:
+    branches: 
+      - 'student/**'
+    
+permissions:
+  contents: read
+  
+jobs:
+  identify-activity:
+    runs-on: ubuntu-latest
+      
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Identify changed files      
+        run: |
+          echo "Checking student submission..."
+          echo "Student: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
