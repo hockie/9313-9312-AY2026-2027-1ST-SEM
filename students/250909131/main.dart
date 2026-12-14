@@ -12,7 +12,6 @@ void main() {
 }
 */
 
-
 void main(){
 var marks = 64;
 if (marks > 95)
