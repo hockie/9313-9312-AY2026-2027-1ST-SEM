@@ -1,0 +1,27 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+name: Auto Grading
+
+on:
+  push:
+    branches: 
+      - 'student/**'
+    
+permissions:
+  contents: read
+  
+jobs:
+  identify-activity:
+    runs-on: ubuntu-latest
+      
+    steps:
+      - name: Checkout repository
+      - uses: actions/checkout@v4
+      
+      - name: Identify changed files      
+        run: |
+          echo "Checking student submission..."
+          echo "Student: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
