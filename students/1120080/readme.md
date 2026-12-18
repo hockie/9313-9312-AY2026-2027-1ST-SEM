@@ -1,2 +1,0 @@
-Name: CRIS JOAQUIN E. SISO
-
